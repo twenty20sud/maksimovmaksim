@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Максимов Максим | Техник связи</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef2f5;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.5;
+      color: #1e2b3c;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .resume {
+      max-width: 900px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 20, 40, 0.08);
+      padding: 36px 40px;
+      border: 1px solid #dce5ec;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      color: #0a1a2b;
+    }
+
+    .subhead {
+      font-size: 1.2rem;
+      font-weight: 450;
+      color: #2c4b6b;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #cfdce8;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px 40px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      color: #1f3a57;
+    }
+
+    .contacts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px 48px;
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+      background: #f2f6fa;
+      padding: 14px 20px;
+      border-radius: 10px;
+      color: #16344d;
+      border: 1px solid #d7e2ed;
+    }
+
+    .salary-block {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px 48px;
+      margin-bottom: 28px;
+      font-size: 0.98rem;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #cbd8e6;
+    }
+
+    .salary-block span {
+      font-weight: 500;
+      color: #1a3a53;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1.25rem;
+      margin: 32px 0 16px 0;
+      color: #173247;
+      letter-spacing: -0.2px;
+      border-bottom: 1.5px solid #b4c8db;
+      padding-bottom: 6px;
+    }
+
+    .job,
+    .edu-item,
+    .courses-block {
+      margin-bottom: 22px;
+    }
+
+    .job-header,
+    .edu-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .job-company {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0f2a3f;
+    }
+
+    .job-date {
+      color: #31678c;
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: #e8f0f8;
+      padding: 4px 12px;
+      border-radius: 24px;
+    }
+
+    .job-title {
+      font-weight: 500;
+      color: #2c4c6e;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .duties {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+    }
+
+    .duties li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.95rem;
+      color: #1f3d59;
+    }
+
+    .duties li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #547ea3;
+      font-weight: 400;
+    }
+
+    .edu-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #0f2a3f;
+    }
+
+    .edu-date {
+      color: #31678c;
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: #e8f0f8;
+      padding: 4px 12px;
+      border-radius: 24px;
+    }
+
+    .edu-detail {
+      color: #234962;
+      margin: 6px 0 2px;
+    }
+
+    .courses-block {
+      background: #f4f8fd;
+      border-radius: 12px;
+      padding: 18px 22px;
+      border: 1px solid #c9d9eb;
+    }
+
+    .course-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dotted #b0c7de;
+    }
+
+    .course-item:last-child {
+      border-bottom: none;
+    }
+
+    .course-name {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: #1d3e5c;
+    }
+
+    .course-year {
+      color: #2b5e88;
+      font-weight: 500;
+      background: #ffffff;
+      padding: 2px 12px;
+      border-radius: 30px;
+      border: 1px solid #b6cfec;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 12px 0 16px;
+    }
+
+    .skill-item {
+      background: #f0f5fc;
+      border: 1px solid #bccfeb;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 0.94rem;
+      color: #113853;
+      font-weight: 450;
+      transition: none;
+      /* убрали игривость */
+    }
+
+    .qualities-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin: 12px 0 24px;
+    }
+
+    .quality-item {
+      background: #ecf2f9;
+      color: #1b3d5e;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      border: 1px solid #b6ceea;
+      font-weight: 450;
+    }
+
+    /* строгие кнопки без лишних эффектов */
+    .action-section {
+      margin-top: 30px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      border-top: 1px solid #c9daea;
+      padding-top: 24px;
+    }
+
+    .btn {
+      background: #ffffff;
+      border: 1px solid #8daac8;
+      color: #1d3e5c;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.1s;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:hover {
+      background: #e3eefb;
+    }
+
+    .btn:active {
+      background: #cbdff2;
+      transform: none;
+    }
+
+    .extra-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out;
+      margin-top: 0;
+      background: #f2f8ff;
+      border-radius: 8px;
+      border: 1px solid #bed2ea;
+    }
+
+    .extra-content.show {
+      max-height: 240px;
+      margin-top: 24px;
+    }
+
+    .extra-inner {
+      padding: 18px 22px;
+      color: #10344f;
+    }
+
+    .extra-inner ul {
+      list-style: none;
+      margin-left: 6px;
+    }
+
+    .extra-inner li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .extra-inner li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: #3d7bb3;
+      font-size: 1.2rem;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #bfd3e8;
+      margin: 28px 0 10px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: #5b7492;
+      text-align: right;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 550px) {
+      .resume {
+        padding: 24px 18px;
+      }
+
+      .duties {
+        grid-template-columns: 1fr;
+      }
+
+      .action-section {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="resume">
+    <h1>МАКСИМОВ МАКСИМ АЛЕКСАНДРОВИЧ</h1>
+    <div class="subhead">Техник связи | Младший специалист по сетевым технологиям</div>
+
+    <div class="info-row">
+      <span>📍 Чебоксары</span>
+      <span>🎂 21 год</span>
+      <span>📌 Гражданство: РФ</span>
+    </div>
+
+    <div class="contacts-row">
+      <span>📞 +7 (900) 000-00-01</span>
+      <span>✉️ maximovmaksim@gmail.com</span>
+    </div>
+
+    <div class="salary-block">
+      <span><strong>Ожидаемая зарплата:</strong> 70 000 – 90 000 ₽</span>
+      <span><strong>Занятость:</strong> полная / стажировка / частичная</span>
+    </div>
+
+    <!-- ЦЕЛЬ -->
+    <div class="section-title">Цель</div>
+    <p
+      style="background: #f4f9ff; padding: 16px 20px; border-radius: 10px; border-left: 3px solid #3f7eb3; color: #0f344f;">
+      Получить позицию стажёра или младшего специалиста в сфере телекоммуникаций и компьютерных сетей. Заинтересован в
+      развитии практических навыков работы с сетевой инфраструктурой и современным телекоммуникационным оборудованием.
+    </p>
+
+    <!-- ОПЫТ -->
+    <div class="section-title">Опыт работы</div>
+    <div class="job">
+      <div class="job-header">
+        <span class="job-company">Телекоммуникационная компания</span>
+        <span class="job-date">02.2025 – 06.2025</span>
+      </div>
+      <div class="job-title">Практикант / Техник связи</div>
+      <ul class="duties">
+        <li>Помощь в установке и настройке локальных сетей</li>
+        <li>Подключение сетевых устройств (MikroTik, TP-Link, D-Link)</li>
+        <li>Прокладка кабеля и обжим коннекторов RJ-45</li>
+        <li>Диагностика сетевых соединений</li>
+        <li>Настройка точек доступа Wi-Fi и пользовательского оборудования</li>
+      </ul>
+    </div>
+
+    <!-- ОБРАЗОВАНИЕ -->
+    <div class="section-title">Образование</div>
+    <div class="edu-item">
+      <div class="edu-header">
+        <span class="edu-name">ЧЭМК, Чебоксары</span>
+        <span class="edu-date">2021 – 2026</span>
+      </div>
+      <div class="edu-detail">Специальность: Инфокоммуникационные сети и системы</div>
+      <div class="edu-detail">Квалификация: техник</div>
+    </div>
+
+    <!-- ДОП. ОБРАЗОВАНИЕ -->
+    <div class="section-title">Дополнительное обучение</div>
+    <div class="courses-block">
+      <div class="course-item">
+        <span class="course-name">Мастер по обслуживанию абонентов</span>
+        <span class="course-year">2025</span>
+      </div>
+      <div class="course-item">
+      </div>
+    </div>
+
+    <!-- ПРОФЕССИОНАЛЬНЫЕ НАВЫКИ -->
+    <div class="section-title">Профессиональные навыки</div>
+    <div class="skills-list">
+      <span class="skill-item">Сетевые технологии</span>
+      <span class="skill-item">TCP/IP</span>
+
+      <span class="skill-item">Cisco (начальный)</span>
+
+      <span class="skill-item">Кабельная инфраструктура</span>
+      <span class="skill-item">Windows</span>
+
+
+      <span class="skill-item">Технический английский</span>
+    </div>
+
+    <!-- ЛИЧНЫЕ КАЧЕСТВА -->
+    <div class="section-title">Личные качества</div>
+    <div class="qualities-list">
+      <span class="quality-item">Ответственность</span>
+      <span class="quality-item">Внимательность</span>
+      <span class="quality-item">Дисциплинированность</span>
+      <span class="quality-item">Быстрая обучаемость</span>
+      <span class="quality-item">Работа в команде</span>
+    </div>
+
+    <!-- Строгий блок с дополнительной информацией (раскрывается по кнопке) -->
+    <div style="margin: 20px 0 10px;">
+      <button class="btn" id="toggleBtn">Подробнее о кандидате</button>
+    </div>
+
+    <div class="extra-content" id="extraContent">
+      <div class="extra-inner">
+        <ul>
+          <li>Готов к переезду и командировкам</li>
+          <li>Водительское удостоверение категории B</li>
+          <li>Опыт самостоятельного изучения технической литературы</li>
+          <li>Рекомендации предоставляются по запросу</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr>
+
+
+  </div>
+
+  <script>
+    (function () {
+      // Тоггл дополнительной информации
+      const toggleBtn = document.getElementById('toggleBtn');
+      const extraContent = document.getElementById('extraContent');
+
+      if (toggleBtn && extraContent) {
+        toggleBtn.addEventListener('click', function () {
+          extraContent.classList.toggle('show');
+          toggleBtn.textContent = extraContent.classList.contains('show') ? 'Скрыть подробности' : 'Подробнее о кандидате';
+        });
+      }
+
+      // Кнопка связи — строгое сообщение
+      const contactBtn = document.getElementById('contactBtn');
+      if (contactBtn) {
+        contactBtn.addEventListener('click', function () {
+          alert('Контактные данные: +7 (900) 000-00-01, maximovmaksim@gmail.com');
+        });
+      }
+
+      // Никаких touch-эффектов, только классика
+    })();
+  </script>
+</body>
+
+</html>
